@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Algoritmo de Corrida</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="controls">
+            <h1>🏁 Racing AI</h1>
+            
+            <!-- Inputs do Pod -->
+            <div class="control-group">
+                <label>Posição X do Pod:</label>
+                <input type="range" id="podX" min="0" max="800" value="100">
+                <input type="number" id="podXVal" value="100" min="0" max="800">
+            </div>
+            <div class="control-group">
+                <label>Posição Y do Pod:</label>
+                <input type="range" id="podY" min="0" max="600" value="300">
+                <input type="number" id="podYVal" value="300" min="0" max="600">
+            </div>
+
+            <!-- Inputs do Checkpoint -->
+            <div class="control-group">
+                <label>Próximo Checkpoint X:</label>
+                <input type="range" id="checkX" min="0" max="800" value="600">
+                <input type="number" id="checkXVal" value="600" min="0" max="800">
+            </div>
+            <div class="control-group">
+                <label>Próximo Checkpoint Y:</label>
+                <input type="range" id="checkY" min="0" max="600" value="200">
+                <input type="number" id="checkYVal" value="200" min="0" max="600">
+            </div>
+
+            <!-- Inputs do Oponente -->
+            <div class="control-group">
+                <label>Oponente X:</label>
+                <input type="range" id="oppX" min="0" max="800" value="400">
+                <input type="number" id="oppXVal" value="400" min="0" max="800">
+            </div>
+            <div class="control-group">
+                <label>Oponente Y:</label>
+                <input type="range" id="oppY" min="0" max="600" value="350">
+                <input type="number" id="oppYVal" value="350" min="0" max="600">
+            </div>
+
+            <!-- Botões -->
+            <button class="start-btn" onclick="startSimulation()">▶️ Iniciar Simulação</button>
+            <button class="stop-btn" onclick="stopSimulation()">⏹️ Parar</button>
+            <button class="reset-btn" onclick="resetSimulation()">🔄 Reset</button>
+
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stat-item"><span>Distância ao Checkpoint:</span><span class="value" id="distance">0</span></div>
+                <div class="stat-item"><span>Ângulo:</span><span class="value" id="angle">0°</span></div>
+                <div class="stat-item"><span>Thrust:</span><span class="value" id="thrust">0</span></div>
+                <div class="stat-item"><span>Boost Usado:</span><span class="value" id="boostStatus">Não</span></div>
+                <div class="stat-item"><span>Dist. Oponente:</span><span class="value" id="oppDistance">0</span></div>
+            </div>
+
+            <!-- Log -->
+            <div class="control-group">
+                <label>Log de Comandos:</label>
+                <div class="log" id="commandLog"></div>
+            </div>
+        </div>
+
+        <!-- Track -->
+        <div class="track" id="track">
+            <div class="pod player-pod" id="playerPod"></div>
+            <div class="pod opponent-pod" id="opponentPod"></div>
+            <div class="checkpoint next" id="checkpoint">1</div>
+            <div class="target" id="target"></div>
+        </div>
+    </div>
+
+    <!-- Boost -->
+    <div class="boost-indicator" id="boostIndicator">🚀 BOOST ATIVADO!</div>
+
+    <!-- JS -->
+    <script src="game.js" defer></script>
+</body>
+</html>
